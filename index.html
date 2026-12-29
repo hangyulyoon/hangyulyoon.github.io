@@ -184,7 +184,11 @@
   }
   .pub-toggle button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
   .pub-toggle button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-  #publications[data-view="selected"] .entry[data-selected="0"] { display: none; }
+  #publications[data-view="selected"] .pub-group:not([data-always]) .entry[data-selected="0"] { display: none; }
+  .pub-note {
+    font-size: 0.88rem; color: var(--text-soft); background: var(--accent-soft);
+    border-left: 3px solid var(--accent); border-radius: 6px; padding: 9px 14px; margin: 0 0 6px;
+  }
   .pub-group .entry:last-child { border-bottom: none; }
   .badge-note { margin-left: 6px; font-style: normal; }
   .note { font-size: 0.85rem; color: var(--text-faint); font-style: italic; }
@@ -303,14 +307,6 @@
       <h2><span class="ico" aria-hidden="true">💼</span>Experience</h2>
       <div class="cards">
         <div class="card reveal">
-          <div class="logo"><img src="logos/kaist.svg" alt="" loading="lazy"></div>
-          <div class="card-body">
-            <div class="card-head"><div class="card-title">KAIST</div><div class="card-date">2022.3 – present</div></div>
-            <div class="card-role">Graduate researcher, medical AI</div>
-            <div class="detail">Vision-language pretraining, medical segmentation, clinical LLM evaluation</div>
-          </div>
-        </div>
-        <div class="card reveal">
           <div class="logo"><img src="logos/naver.svg" alt="" loading="lazy"></div>
           <div class="card-body">
             <div class="card-head"><div class="card-title">NAVER Healthcare AI</div><div class="card-date">2022.8 – 2025.1</div></div>
@@ -320,7 +316,7 @@
           </div>
         </div>
         <div class="card reveal">
-          <div class="logo logo-emoji" aria-hidden="true">🏥</div>
+          <div class="logo"><img src="logos/smc.svg" alt="" loading="lazy"></div>
           <div class="card-body">
             <div class="card-head"><div class="card-title">Samsung Medical Center</div><div class="card-date">2018.3 – 2022.2</div></div>
             <div class="card-role">Resident Doctor, Department of Radiation Oncology</div>
@@ -329,7 +325,7 @@
           </div>
         </div>
         <div class="card reveal">
-          <div class="logo logo-emoji" aria-hidden="true">🏥</div>
+          <div class="logo"><img src="logos/severance.png" alt="" loading="lazy"></div>
           <div class="card-body">
             <div class="card-head"><div class="card-title">Severance Hospital</div><div class="card-date">2017.3 – 2018.2</div></div>
             <div class="card-role">Internship Doctor</div>
@@ -366,12 +362,59 @@
       <p class="news-item reveal"><time>[2024.11]</time>Preprint: <a href="#medpersam">Med-PerSAM</a>, one-shot visual prompt tuning for SAM in the medical domain.</p>
     </section>
 
-    <section id="publications" data-view="selected">
+    <section id="publications" data-view="all">
       <h2><span class="ico" aria-hidden="true">📄</span>Publications
         <span class="pub-toggle" role="group" aria-label="Which publications to show">
-          <button type="button" data-view="selected" aria-pressed="true">Selected</button><button type="button" data-view="all" aria-pressed="false">All</button>
+          <button type="button" data-view="selected" aria-pressed="false">Selected</button><button type="button" data-view="all" aria-pressed="true">All</button>
         </span>
       </h2>
+
+      <p class="pub-note">
+        <strong>*</strong> equal contribution. Use the <strong>Selected / All</strong> switch at the top right to view
+        either my selected papers or the full list (preprints are always shown). Full list also on
+        <a href="https://scholar.google.com/citations?user=5JdmBUgAAAAJ" rel="noopener">Google Scholar</a>.
+      </p>
+
+      <div class="pub-group" data-always="1">
+      <h3 class="subhead">Preprints</h3>
+      <div class="entry reveal" id="medpersam" data-selected="1">
+        <div class="entry-meta"><span class="badge">Preprint</span></div>
+        <div>
+          <div class="entry-title">Med-PerSAM: One-Shot Visual Prompt Tuning for Personalized Segment Anything Model in Medical Domain</div>
+          <div class="authors"><span class="me">Hangyul Yoon</span>, Doohyuk Jang, Jungeun Kim, Eunho Yang</div>
+          <div class="venue">arXiv preprint</div>
+          <div class="links"><a href="https://arxiv.org/abs/2411.16123" target="_blank" rel="noopener">Paper</a></div>
+        </div>
+      </div>
+
+      <div class="entry reveal" data-selected="0">
+        <div class="entry-meta"><span class="badge">Preprint</span></div>
+        <div>
+          <div class="entry-title">XFlow: A Workflow Model for Instruction-Guided Lesion Segmentation in Chest X-rays</div>
+          <div class="authors">Geon Choi, <span class="me">Hangyul Yoon</span>, Hyunki Park, Sang Hoon Seo, Edward Choi</div>
+          <div class="venue">Preprint</div>
+        </div>
+      </div>
+
+      <div class="entry reveal" data-selected="0">
+        <div class="entry-meta"><span class="badge">Preprint</span></div>
+        <div>
+          <div class="entry-title">TRIAGE: Dialectical LLM Reasoning for Explainable Risk Prediction on Irregularly Sampled Medical Time Series</div>
+          <div class="authors">Hyeongwon Jang, Gyouk Chu, Changhun Kim, <span class="me">Hangyul Yoon</span>, Jeonguk Lee, Eunho Yang, Joonhyung Park</div>
+          <div class="venue">arXiv preprint</div>
+          <div class="links"><a href="https://arxiv.org/abs/2606.09030" target="_blank" rel="noopener">Paper</a></div>
+        </div>
+      </div>
+
+      <div class="entry reveal" data-selected="1">
+        <div class="entry-meta"><span class="badge">Preprint</span></div>
+        <div>
+          <div class="entry-title">Overcoming Data Scarcity for 4D Temporal Generation in the Medical Domain</div>
+          <div class="authors"><span class="me">Hangyul Yoon</span>, JungEun Kim, Geondo Park, Mintaek Oh, Nalee Kim, Kyungmi Yang, Hyunju Shin, Hee Chul Park, Kyungsu Kim, Eunho Yang</div>
+          <div class="venue">Preprint</div>
+        </div>
+      </div>
+      </div>
 
       <div class="pub-group">
       <h3 class="subhead">Conference Papers</h3>
@@ -593,50 +636,6 @@
         </div>
       </div>
       </div>
-
-      <div class="pub-group">
-      <h3 class="subhead">Preprints</h3>
-      <div class="entry reveal" id="medpersam" data-selected="1">
-        <div class="entry-meta"><span class="badge">Preprint</span></div>
-        <div>
-          <div class="entry-title">Med-PerSAM: One-Shot Visual Prompt Tuning for Personalized Segment Anything Model in Medical Domain</div>
-          <div class="authors"><span class="me">Hangyul Yoon</span>, Doohyuk Jang, Jungeun Kim, Eunho Yang</div>
-          <div class="venue">arXiv preprint</div>
-          <div class="links"><a href="https://arxiv.org/abs/2411.16123" target="_blank" rel="noopener">Paper</a></div>
-        </div>
-      </div>
-
-      <div class="entry reveal" data-selected="0">
-        <div class="entry-meta"><span class="badge">Preprint</span></div>
-        <div>
-          <div class="entry-title">XFlow: A Workflow Model for Instruction-Guided Lesion Segmentation in Chest X-rays</div>
-          <div class="authors">Geon Choi, <span class="me">Hangyul Yoon</span>, Hyunki Park, Sang Hoon Seo, Edward Choi</div>
-          <div class="venue">Preprint</div>
-        </div>
-      </div>
-
-      <div class="entry reveal" data-selected="0">
-        <div class="entry-meta"><span class="badge">Preprint</span></div>
-        <div>
-          <div class="entry-title">TRIAGE: Dialectical LLM Reasoning for Explainable Risk Prediction on Irregularly Sampled Medical Time Series</div>
-          <div class="authors">Hyeongwon Jang, Gyouk Chu, Changhun Kim, <span class="me">Hangyul Yoon</span>, Jeonguk Lee, Eunho Yang, Joonhyung Park</div>
-          <div class="venue">arXiv preprint</div>
-          <div class="links"><a href="https://arxiv.org/abs/2606.09030" target="_blank" rel="noopener">Paper</a></div>
-        </div>
-      </div>
-
-      <div class="entry reveal" data-selected="1">
-        <div class="entry-meta"><span class="badge">Preprint</span></div>
-        <div>
-          <div class="entry-title">Overcoming Data Scarcity for 4D Temporal Generation in the Medical Domain</div>
-          <div class="authors"><span class="me">Hangyul Yoon</span>, JungEun Kim, Geondo Park, Mintaek Oh, Nalee Kim, Kyungmi Yang, Hyunju Shin, Hee Chul Park, Kyungsu Kim, Eunho Yang</div>
-          <div class="venue">Preprint</div>
-        </div>
-      </div>
-      </div>
-
-      <p class="note" style="margin-top:14px">* equal contribution. Full list on
-        <a href="https://scholar.google.com/citations?user=5JdmBUgAAAAJ" rel="noopener">Google Scholar</a>.</p>
     </section>
 
     <section id="awards">
@@ -714,7 +713,7 @@
     // a link to a paper hidden in the "Selected" view switches to "All" first
     function reveal() {
       var t = location.hash && document.getElementById(location.hash.slice(1));
-      if (t && sec.contains(t) && t.getAttribute('data-selected') === '0') { setView('all'); t.scrollIntoView(); }
+      if (t && sec.contains(t) && t.getAttribute('data-selected') === '0' && !t.closest('[data-always]')) { setView('all'); t.scrollIntoView(); }
     }
     window.addEventListener('hashchange', reveal); reveal();
   })();
