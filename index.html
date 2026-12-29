@@ -4,22 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hangyul Yoon — Physician &amp; AI Researcher</title>
-<meta name="description" content="Hangyul Yoon, MD. A board-certified radiation oncologist and MD-PhD student at KAIST AI.">
+<meta name="description" content="Hangyul Yoon, MD. A board-certified radiation oncologist and MD-PhD student at KAIST AI working on multimodal models for medicine.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<!--
-  ===================================================================
-  TODO — items pulled from public sources (Google Scholar, alphaXiv,
-  LinkedIn snippet). Please verify / fill in before publishing:
-    [ ] Email address (search for "EMAIL")
-    [ ] Photo: add photo.jpg next to this file (or delete the <img>)
-    [ ] CV: add cv.pdf next to this file
-    [ ] Education & clinical training details in the CV section
-    [ ] Venues for 2025–2026 papers (which three went to NeurIPS 2026 D&B?)
-    [ ] Advisor / lab name
-  ===================================================================
--->
 <style>
   :root {
     --bg: #f4f4f3;
@@ -186,6 +174,19 @@
   .reveal { opacity: 0; transform: translateY(6px); transition: opacity 0.4s ease, transform 0.4s ease; }
   .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+  .pub-toggle {
+    float: right; display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
+    background: var(--surface); text-transform: none; letter-spacing: 0; margin-top: -2px;
+  }
+  .pub-toggle button {
+    font: inherit; font-size: 0.74rem; font-weight: 500; padding: 2px 11px; border: 0; background: none;
+    color: var(--text-faint); cursor: pointer;
+  }
+  .pub-toggle button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .pub-toggle button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  #publications[data-view="selected"] .entry[data-selected="0"] { display: none; }
+  .pub-group .entry:last-child { border-bottom: none; }
+  .badge-note { margin-left: 6px; font-style: normal; }
   .note { font-size: 0.85rem; color: var(--text-faint); font-style: italic; }
   .todo { color: var(--text-faint); font-style: italic; }
   footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.78rem; color: var(--text-faint); }
@@ -215,6 +216,7 @@
       <a href="#experience">Experience</a>
       <a href="#news">News</a>
       <a href="#publications">Publications</a>
+      <a href="#awards">Awards</a>
       <a href="#contact">Contact</a>
     </nav>
     <a class="cv-btn" href="cv.pdf">CV</a>
@@ -229,9 +231,10 @@
     <h1 class="name">Hangyul Yoon</h1>
     <p class="name-sub">윤한결 · MD</p>
     <p class="status">🩺 Physician &amp; AI researcher<br>🎓 MD-PhD student at <strong>KAIST AI</strong></p>
-    <p class="location">📍 South Korea</p>
+    <p class="location">📍 Seoul, South Korea</p>
 
     <div class="social">
+      <a href="mailto:hangyulmd@kaist.ac.kr" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.24-8 4.76-8-4.76V6l8 4.76L20 6v2.24z"/></svg></a>
       <a href="https://scholar.google.com/citations?user=5JdmBUgAAAAJ" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6.5 9.7v4.2L12 20l6.5-3.1v-4.2L12 16.2l-6.5-3.5z"/></svg></a>
       <a href="https://www.linkedin.com/in/hangyul-yoon-a10838203/" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zm7 0h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21h-4z"/></svg></a>
       <a href="https://github.com/hangyulyoon" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
@@ -245,28 +248,24 @@
     <section id="about">
       <h2><span class="ico" aria-hidden="true">👋</span>About Me</h2>
       <p>
-        I am a physician working on machine learning for medicine — teaching
-        vision-language models to read chest X-rays the way a clinician does,
-        and building benchmarks that test whether large language models can
-        actually reason over real patient records.
+        I am a board-certified physician in radiation oncology and a full-time MD-PhD student at the
+        Kim Jaechul Graduate School of AI at KAIST, advised by Prof. Eunho Yang and collaborating closely
+        with Prof. Edward Choi's group. I work on multimodal models for medicine, and recently on
+        reinforcement-learning-based post-training of medical models that can leverage physicians'
+        preferences and domain knowledge.
       </p>
       <p>
-        I am an MD-PhD student at the Kim Jaechul Graduate School of AI at KAIST,
-        working with Prof. Eunho Yang and collaborating closely with Prof. Edward Choi's group
-        and the Microsoft Research Health Futures team. My research centers on
-        multimodal medical AI: sentence-level vision-language pretraining,
-        instruction-guided lesion segmentation, one-shot adaptation of foundation
-        models to medical images, and structured, longitudinal evaluation of
-        radiology report generation.
+        My research spans sentence-level vision-language pretraining for chest X-rays, instruction-guided
+        lesion segmentation, one-shot adaptation of foundation models to medical images, and benchmarks
+        that test whether large models can reason over real patient records.
       </p>
       <p>
-        Before moving into AI, my research was in radiation oncology, where I
-        studied sarcopenia and treatment response in thoracic cancers and built
-        early machine-learning models to predict muscle loss during
-        chemoradiotherapy. That clinical background shapes how I think about what a
+        Before moving into AI, I trained in radiation oncology at Samsung Medical Center, where I
+        studied sarcopenia and treatment response in thoracic cancers and built early machine-learning
+        models for outcome prediction. That clinical background shapes how I think about what a
         model needs to get right before it is useful at the bedside.
       </p>
-      <div class="interests"><span class="badge">Medical vision-language models</span><span class="badge">Chest X-ray interpretation</span><span class="badge">Clinical LLM benchmarks</span><span class="badge">Medical image segmentation</span><span class="badge">Oncology outcomes</span></div>
+      <div class="interests"><span class="badge">Trustworthy multimodal models aligned with physicians' preferences</span><span class="badge">Medical foundation models</span><span class="badge">Reliable benchmarks for medicine</span></div>
     </section>
 
     <section id="education">
@@ -275,22 +274,24 @@
         <div class="card reveal">
           <div class="logo"><img src="logos/kaist.svg" alt="" loading="lazy"></div>
           <div class="card-body">
-            <div class="card-head"><div class="card-title">KAIST</div><div class="card-date">2022.3 – 2027.2</div></div>
+            <div class="card-head"><div class="card-title">KAIST</div><div class="card-date">2022.3 – 2027.2 (expected)</div></div>
             <div class="card-role">MD-PhD Candidate, Artificial Intelligence</div>
-            <div class="detail">Kim Jaechul Graduate School of AI</div>
+            <div class="detail">Kim Jaechul Graduate School of AI · Advisor: Prof. Eunho Yang</div>
+            <div class="detail">MD-PhD program funded by the Ministry of Science and ICT, Korea</div>
           </div>
         </div>
         <div class="card reveal">
           <div class="logo"><img src="logos/skku.svg" alt="" loading="lazy"></div>
           <div class="card-body">
-            <div class="card-head"><div class="card-title">Sungkyunkwan University</div><div class="card-date todo">2019.3 – 2022.2</div></div>
+            <div class="card-head"><div class="card-title">Sungkyunkwan University</div><div class="card-date">2019.3 – 2022.2</div></div>
             <div class="card-role">Master of Medicine</div>
+            <div class="detail">College of Medicine · Advisor: Prof. Dongryul Oh</div>
           </div>
         </div>
         <div class="card reveal">
           <div class="logo"><img src="logos/yonsei.svg" alt="" loading="lazy"></div>
           <div class="card-body">
-            <div class="card-head"><div class="card-title">Yonsei University</div><div class="card-date todo">2011.3 – 2017.2</div></div>
+            <div class="card-head"><div class="card-title">Yonsei University</div><div class="card-date">2011.3 – 2017.2</div></div>
             <div class="card-role">Doctor of Medicine (MD)</div>
             <div class="detail">College of Medicine</div>
           </div>
@@ -304,16 +305,34 @@
         <div class="card reveal">
           <div class="logo"><img src="logos/kaist.svg" alt="" loading="lazy"></div>
           <div class="card-body">
-            <div class="card-head"><div class="card-title">KAIST</div><div class="card-date">2022 – present</div></div>
+            <div class="card-head"><div class="card-title">KAIST</div><div class="card-date">2022.3 – present</div></div>
             <div class="card-role">Graduate researcher, medical AI</div>
             <div class="detail">Vision-language pretraining, medical segmentation, clinical LLM evaluation</div>
           </div>
         </div>
         <div class="card reveal">
+          <div class="logo"><img src="logos/naver.svg" alt="" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-head"><div class="card-title">NAVER Healthcare AI</div><div class="card-date">2022.8 – 2025.1</div></div>
+            <div class="card-role">Visiting Researcher</div>
+            <div class="detail">Built a benchmark evaluating LLMs on EHR discharge summaries (EHRNoteQA, NeurIPS 2024)</div>
+            <div class="detail">Worked on improving a foundation model's performance on the Korean medical licensing examination</div>
+          </div>
+        </div>
+        <div class="card reveal">
           <div class="logo logo-emoji" aria-hidden="true">🏥</div>
           <div class="card-body">
-            <div class="card-head"><div class="card-title">Resident Doctor</div><div class="card-date todo">2018.3-2022.2</div></div>
-            <div class="card-role todo">Department of Radiation Oncology, Samsung Medical Center</div>
+            <div class="card-head"><div class="card-title">Samsung Medical Center</div><div class="card-date">2018.3 – 2022.2</div></div>
+            <div class="card-role">Resident Doctor, Department of Radiation Oncology</div>
+            <div class="detail">Radiotherapy across a wide range of cancer cases at one of the largest tertiary hospitals in Korea</div>
+            <div class="detail">Led AI research as primary author: 3D medical image segmentation, multimodal survival prediction</div>
+          </div>
+        </div>
+        <div class="card reveal">
+          <div class="logo logo-emoji" aria-hidden="true">🏥</div>
+          <div class="card-body">
+            <div class="card-head"><div class="card-title">Severance Hospital</div><div class="card-date">2017.3 – 2018.2</div></div>
+            <div class="card-role">Internship Doctor</div>
           </div>
         </div>
       </div>
@@ -339,159 +358,326 @@
 
     <section id="news">
       <h2><span class="ico" aria-hidden="true">📰</span>News</h2>
-      <p class="news-item reveal"><time>[2026.09]</time>Three co-authored papers accepted to the <strong>NeurIPS 2026</strong> Datasets &amp; Benchmarks track! 🎉</p>
+      <p class="news-item reveal"><time>[2026.09]</time>Three co-authored papers accepted to the <strong>NeurIPS 2026</strong> Evaluation and Datasets track! 🎉</p>
       <p class="news-item reveal"><time>[2026.09]</time>New preprint: <a href="#sentzero">SentZero</a>, sentence-centric vision-language pretraining for zero-shot chest X-ray analysis.</p>
       <p class="news-item reveal"><time>[2026.06]</time>Presented <a href="#lunguage">LUNGUAGE</a>, a benchmark for structured and sequential chest X-ray interpretation, at <strong>CHIL 2026</strong>.</p>
       <p class="news-item reveal"><time>[2025.11]</time>Released <a href="#ils">MIMIC-ILS</a>: 1.1M instruction–answer pairs for lesion segmentation in chest X-rays, generated without manual annotation.</p>
+      <p class="news-item reveal"><time>[2025.09]</time>4th place in the <strong>VLM3D Challenge</strong> (CT report generation) at MICCAI 2025.</p>
       <p class="news-item reveal"><time>[2024.11]</time>Preprint: <a href="#medpersam">Med-PerSAM</a>, one-shot visual prompt tuning for SAM in the medical domain.</p>
     </section>
 
-    <section id="publications">
-      <h2><span class="ico" aria-hidden="true">📄</span>Publications</h2>
+    <section id="publications" data-view="selected">
+      <h2><span class="ico" aria-hidden="true">📄</span>Publications
+        <span class="pub-toggle" role="group" aria-label="Which publications to show">
+          <button type="button" data-view="selected" aria-pressed="true">Selected</button><button type="button" data-view="all" aria-pressed="false">All</button>
+        </span>
+      </h2>
 
-      <div class="entry reveal" id="sentzero">
-        <div class="entry-meta"><span class="badge">Preprint</span></div>
+      <div class="pub-group">
+      <h3 class="subhead">Conference Papers</h3>
+      <div class="entry reveal" id="sentzero" data-selected="1">
+        <div class="entry-meta"><span class="badge">ICLR 2027</span></div>
         <div>
-          <div class="entry-title">SentZero: An Enhanced Sentence-Centric Vision-Language Pretraining for Multi-Task Zero-Shot Chest X-Ray Analysis</div>
-          <div class="authors"><span class="me">Hangyul Yoon*</span>, Hyungyung Lee, Edward Choi, Eunho Yang</div>
-          <div class="venue">arXiv preprint, 2026</div>
+          <div class="entry-title">SentZero: An Enhanced Sentence-Centric Feature Learning Framework for Multi-Task Zero-Shot Chest X-Ray Analysis</div>
+          <div class="authors"><span class="me">Hangyul Yoon</span>, Hyungyung Lee, Edward Choi, Eunho Yang</div>
+          <div class="venue">International Conference on Learning Representations (ICLR), 2027</div>
           <div class="links"><a href="https://arxiv.org/abs/2609.34479" target="_blank" rel="noopener">Paper</a></div>
         </div>
       </div>
 
-      <div class="entry reveal">
-        <div class="entry-meta"><span class="badge">Preprint</span></div>
+      <div class="entry reveal" data-selected="0">
+        <div class="entry-meta"><span class="badge">ICLR 2027</span></div>
         <div>
-          <div class="entry-title">EHRNote-ChatQA: A Benchmark for Evidence-Grounded Multi-Turn Clinical Question Answering over Longitudinal Discharge Summaries</div>
-          <div class="authors">Jiyoun Kim, Muhan Yeo, Eunhye Jang, Jeewon Yang, …, <span class="me">Hangyul Yoon</span>, et al.</div>
-          <div class="venue">arXiv preprint, 2026</div>
-          <div class="links"><a href="https://arxiv.org/abs/2606.15735" target="_blank" rel="noopener">Paper</a></div>
+          <div class="entry-title">CheXpercept: A Benchmark for Evaluating Expert-Level Lesion Perception in Chest X-rays</div>
+          <div class="authors">Geon Choi, <span class="me">Hangyul Yoon</span>, Nalee Kim, Jeong Yun Jang, Hyunju Shin, Hyunki Park, Sang Hoon Seo, Edward Choi</div>
+          <div class="venue">International Conference on Learning Representations (ICLR), 2027</div>
         </div>
       </div>
 
-      <div class="entry reveal">
-        <div class="entry-meta"><span class="badge">Preprint</span></div>
+      <div class="entry reveal" data-selected="0">
+        <div class="entry-meta"><span class="badge">ML4H 2026</span></div>
         <div>
-          <div class="entry-title">TRIAGE: Dialectical LLM Reasoning for Explainable Risk Prediction on Irregularly Sampled Medical Time Series</div>
-          <div class="authors">Hyeongwon Jang, Gyouk Chu, Changhun Kim, <span class="me">Hangyul Yoon</span>, et al.</div>
-          <div class="venue">arXiv preprint, 2026</div>
-          <div class="links"><a href="https://arxiv.org/abs/2606.09030" target="_blank" rel="noopener">Paper</a></div>
+          <div class="entry-title">CXReasonAgent: Evidence-Grounded Diagnostic Reasoning Agent for Chest X-rays</div>
+          <div class="authors">Hyungyung Lee, <span class="me">Hangyul Yoon</span>, Edward Choi</div>
+          <div class="venue">Machine Learning for Health (ML4H), 2026</div>
         </div>
       </div>
 
-      <div class="entry reveal">
-        <div class="entry-meta"><span class="badge">Preprint</span></div>
+      <div class="entry reveal" data-selected="0">
+        <div class="entry-meta"><span class="badge">NeurIPS 2026</span></div>
         <div>
           <div class="entry-title">ECG-Reasoning-Benchmark: A Benchmark for Evaluating Clinical Reasoning Capabilities in ECG Interpretation</div>
-          <div class="authors">Jungwoo Oh, Hyunseung Chung, Junhee Lee, Min-Gyu Kim, …, <span class="me">Hangyul Yoon</span>, et al.</div>
-          <div class="venue">arXiv preprint, 2026</div>
+          <div class="authors">Jungwoo Oh, Hyunseung Chung, Junhee Lee, Min-Gyu Kim, <span class="me">Hangyul Yoon</span>, Ki Seong Lee, Youngchae Lee, Muhan Yeo, Edward Choi</div>
+          <div class="venue">Advances in Neural Information Processing Systems (NeurIPS), Evaluation and Datasets Track, 2026</div>
           <div class="links"><a href="https://arxiv.org/abs/2603.14326" target="_blank" rel="noopener">Paper</a></div>
         </div>
       </div>
 
-      <div class="entry reveal" id="lunguage">
+      <div class="entry reveal" data-selected="0">
+        <div class="entry-meta"><span class="badge">NeurIPS 2026</span></div>
+        <div>
+          <div class="entry-title">Towards Error-Free EHRs: Reasoning-Intensive Consistency Verification Between Clinical Notes and Structured Tables in Electronic Health Records</div>
+          <div class="authors">Yeonsu Kwon, Jiho Kim, Junseong Choi, Paloma Rabaey, Minseo Kim, Sujeong Im, Jeewon Yang, Jun-Min Lee, Sangji Lee, Jiwon Kim, <span class="me">Hangyul Yoon</span>, Hyunwook Kwon, Edward Choi</div>
+          <div class="venue">Advances in Neural Information Processing Systems (NeurIPS), Evaluation and Datasets Track, 2026</div>
+        </div>
+      </div>
+
+      <div class="entry reveal" data-selected="0">
+        <div class="entry-meta"><span class="badge">NeurIPS 2026</span></div>
+        <div>
+          <div class="entry-title">EHRNote-ChatQA: A Benchmark for Evidence-Grounded Multi-Turn Clinical Question Answering over Longitudinal Discharge Summaries</div>
+          <div class="authors">Jiyoun Kim, Muhan Yeo, Eunhye Jang, Jeewon Yang, <span class="me">Hangyul Yoon</span>, Su Ji Lee, Hee Jo Han, Hee-Jae Jung, Doyun Kwon, Jun young Lee, Jaehun Lee, Jung-Oh Lee, Sunjun Kweon, Jong Hak Moon, Daseul Kim, Minjae Cho, Edward Choi</div>
+          <div class="venue">Advances in Neural Information Processing Systems (NeurIPS), Evaluation and Datasets Track, 2026</div>
+          <div class="links"><a href="https://arxiv.org/abs/2606.15735" target="_blank" rel="noopener">Paper</a></div>
+        </div>
+      </div>
+
+      <div class="entry reveal" id="lunguage" data-selected="0">
         <div class="entry-meta"><span class="badge">CHIL 2026</span></div>
         <div>
-          <div class="entry-title">LUNGUAGE: A Benchmark for Structured and Sequential Chest X-ray Interpretation</div>
-          <div class="authors">Jong Hak Moon, Geon Choi, Paloma Rabaey, Min Gwan Kim, Hyuk Gi Hong, Jung-Oh Lee, <span class="me">Hangyul Yoon</span>, et al.</div>
-          <div class="venue">CHIL 2026</div>
+          <div class="entry-title">Lunguage: A Benchmark for Structured and Sequential Chest X-ray Interpretation</div>
+          <div class="authors">Jong Hak Moon, Geon Choi, Paloma Rabaey, Min Gwan Kim, Hyuk Gi Hong, Jung-Oh Lee, <span class="me">Hangyul Yoon</span>, Eun Woo Doe, Jiyoun Kim, Harshita Sharma, Daniel C Castro, Javier Alvarez-Valle, Edward Choi</div>
+          <div class="venue">Conference on Health, Inference, and Learning (CHIL), 2026 <span class="badge badge-note">Project collaboration with Microsoft</span></div>
           <div class="links"><a href="https://arxiv.org/abs/2505.21190" target="_blank" rel="noopener">Paper</a></div>
         </div>
       </div>
 
-      <div class="entry reveal" id="ils">
-        <div class="entry-meta"><span class="badge">Preprint</span></div>
+      <div class="entry reveal" id="ils" data-selected="1">
+        <div class="entry-meta"><span class="badge">CVPR 2026</span></div>
         <div>
           <div class="entry-title">Instruction-Guided Lesion Segmentation for Chest X-rays with Automatically Generated Large-Scale Dataset</div>
-          <div class="authors">Geon Choi, <span class="me">Hangyul Yoon</span>, Hyunju Shin, Hyunki Park, et al.</div>
-          <div class="venue">arXiv preprint, 2025</div>
+          <div class="authors">Geon Choi*, <span class="me">Hangyul Yoon*</span>, Hyunju Shin, Hyunki Park, Sang Hoon Seo, Eunho Yang, Edward Choi</div>
+          <div class="venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2026</div>
           <div class="links"><a href="https://arxiv.org/abs/2511.15186" target="_blank" rel="noopener">Paper</a></div>
         </div>
       </div>
 
-      <div class="entry reveal">
-        <div class="entry-meta"><span class="badge">Preprint</span></div>
+      <div class="entry reveal" data-selected="0">
+        <div class="entry-meta"><span class="badge">LREC 2026</span></div>
+        <div>
+          <div class="entry-title">Modeling Clinical Uncertainty in Radiology Reports: from Explicit Uncertainty Markers to Implicit Reasoning Pathways</div>
+          <div class="authors">Paloma Rabaey, Jong Hak Moon, Jung-Oh Lee, Min Gwan Kim, <span class="me">Hangyul Yoon</span>, Thomas Demeester, Edward Choi</div>
+          <div class="venue">Language Resources and Evaluation Conference (LREC), 2026</div>
+        </div>
+      </div>
+
+      <div class="entry reveal" data-selected="1">
+        <div class="entry-meta"><span class="badge">NeurIPS 2025</span></div>
         <div>
           <div class="entry-title">CXReasonBench: A Benchmark for Evaluating Structured Diagnostic Reasoning in Chest X-rays</div>
           <div class="authors">Hyungyung Lee, Geon Choi, Jung-Oh Lee, <span class="me">Hangyul Yoon</span>, Hyuk Gi Hong, Edward Choi</div>
-          <div class="venue">arXiv preprint, 2025</div>
+          <div class="venue">Advances in Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track, 2025 <span class="badge badge-note">Spotlight</span></div>
           <div class="links"><a href="https://arxiv.org/abs/2505.18087" target="_blank" rel="noopener">Paper</a></div>
         </div>
       </div>
 
-      <div class="entry reveal" id="medpersam">
-        <div class="entry-meta"><span class="badge">Preprint</span></div>
-        <div>
-          <div class="entry-title">Med-PerSAM: One-Shot Visual Prompt Tuning for Personalized Segment Anything Model in Medical Domain</div>
-          <div class="authors"><span class="me">Hangyul Yoon*</span>, Doohyuk Jang, Jungeun Kim, Eunho Yang</div>
-          <div class="venue">arXiv preprint, 2024</div>
-          <div class="links"><a href="https://arxiv.org/abs/2411.16123" target="_blank" rel="noopener">Paper</a></div>
-        </div>
-      </div>
-
-      <div class="entry reveal">
-        <div class="entry-meta"><span class="badge">CVPR 2024</span></div>
-        <div>
-          <div class="entry-title">Data-Efficient Unsupervised Interpolation Without Any Intermediate Frame for 4D Medical Images</div>
-          <div class="authors">JungEun Kim, <span class="me">Hangyul Yoon</span>, Geondo Park, Kyungsu Kim, Eunho Yang</div>
-          <div class="venue">CVPR 2024</div>
-          <div class="links"><a href="https://arxiv.org/abs/2404.01464" target="_blank" rel="noopener">Paper</a></div>
-        </div>
-      </div>
-
-      <div class="entry reveal">
+      <div class="entry reveal" data-selected="0">
         <div class="entry-meta"><span class="badge">NeurIPS 2024</span></div>
         <div>
           <div class="entry-title">EHRNoteQA: An LLM Benchmark for Real-World Clinical Practice Using Discharge Summaries</div>
-          <div class="authors">Sunjun Kweon, Jiyoun Kim, Heeyoung Kwak, Dongchul Cha, <span class="me">Hangyul Yoon</span>, Kwanghyun Kim, Seunghyun Won, Edward Choi</div>
-          <div class="venue">NeurIPS 2024 Datasets &amp; Benchmarks</div>
+          <div class="authors">Sunjun Kweon, Jiyoun Kim, Heeyoung Kwak, Dongchul Cha, <span class="me">Hangyul Yoon</span>, Kwang Kim, Jeewon Yang, Seunghyun Won, Edward Choi</div>
+          <div class="venue">Advances in Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track, 2024</div>
           <div class="links"><a href="https://arxiv.org/abs/2402.16040" target="_blank" rel="noopener">Paper</a></div>
         </div>
       </div>
 
-      <div class="entry reveal">
+      <div class="entry reveal" data-selected="1">
+        <div class="entry-meta"><span class="badge">CVPR 2024</span></div>
+        <div>
+          <div class="entry-title">Data-Efficient Unsupervised Interpolation Without Any Intermediate Frame for 4D Medical Images</div>
+          <div class="authors">JungEun Kim*, <span class="me">Hangyul Yoon*</span>, Geondo Park, Kyungsu Kim, Eunho Yang</div>
+          <div class="venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2024</div>
+          <div class="links"><a href="https://arxiv.org/abs/2404.01464" target="_blank" rel="noopener">Paper</a></div>
+        </div>
+      </div>
+      </div>
+
+      <div class="pub-group">
+      <h3 class="subhead">Journal Publications</h3>
+      <div class="entry reveal" data-selected="1">
+        <div class="entry-meta"><span class="badge">IJMI 2025</span></div>
+        <div>
+          <div class="entry-title">Machine learning prediction of multidrug-resistant UTIs in brain and spinal cord injury patients: a dual-center validation study</div>
+          <div class="authors">Su Ji Lee*, <span class="me">Hangyul Yoon*</span>, Ji Cheol Shin, Sung-Rae Cho</div>
+          <div class="venue">International Journal of Medical Informatics, 2025</div>
+        </div>
+      </div>
+
+      <div class="entry reveal" data-selected="1">
+        <div class="entry-meta"><span class="badge">YMJ 2025</span></div>
+        <div>
+          <div class="entry-title">Deep learning-based landmark detection model for multiple foot deformity classification: a dual-center study</div>
+          <div class="authors">Su Ji Lee*, <span class="me">Hangyul Yoon*</span>, Seongsu Bae, Inyoung Paik, Jong Hak Moon, Seongeun Park, Chan Woong Jang, Jung Hyun Park, Edward Choi, Eunho Yang, Ji Cheol Shin</div>
+          <div class="venue">Yonsei Medical Journal, 2025</div>
+        </div>
+      </div>
+
+      <div class="entry reveal" data-selected="0">
+        <div class="entry-meta"><span class="badge">Cancers 2025</span></div>
+        <div>
+          <div class="entry-title">Salivary Gland Volume Changes and Dry Mouth Symptom Following Definitive Radiation Therapy in Oropharyngeal Cancer Patients — A Comparison of Two Different Approaches: Intensity-Modulated Radiation Therapy Versus Intensity-Modulated Radiation Therapy/Intensity-Modulated Proton Therapy Combination</div>
+          <div class="authors">Seung Gyu Park, Yong Chan Ahn, Dongryul Oh, Kyungmi Yang, Sang Gyu Ju, Jin Man Kim, Dongyeol Kwon, Euncheol Choi, <span class="me">Han Gyul Yoon</span></div>
+          <div class="venue">Cancers, 2025</div>
+        </div>
+      </div>
+
+      <div class="entry reveal" data-selected="0">
         <div class="entry-meta"><span class="badge">ROJ 2023</span></div>
         <div>
           <div class="entry-title">Liquid biopsy using cfDNA to predict radiation therapy response in solid tumors</div>
-          <div class="authors">Won Kyung Cho, Jeeyun Lee, Sun-Mi Youn, Dongryul Oh, Do Hoon Lim, <span class="me">Han Gyul Yoon</span>, Eun Hye Cho, Jae Myoung Noh</div>
-          <div class="venue">Radiation Oncology Journal, 2023 · 41(1):32</div>
+          <div class="authors">Won Kyung Cho, Junnam Lee, Sung-Min Youn, Dongryul Oh, Do Hoon Lim, <span class="me">Han Gyul Yoon</span>, Eun-Hae Cho, Jae Myoung Noh</div>
+          <div class="venue">Radiation Oncology Journal, 2023</div>
         </div>
       </div>
 
-      <div class="entry reveal">
-        <div class="entry-meta"><span class="badge">JMIR 2021</span></div>
+      <div class="entry reveal" data-selected="1">
+        <div class="entry-meta"><span class="badge">JCSM 2021</span></div>
         <div>
           <div class="entry-title">Machine learning model for predicting excessive muscle loss during neoadjuvant chemoradiotherapy in oesophageal cancer</div>
-          <div class="authors"><span class="me">Han Gyul Yoon*</span>, Dongryul Oh, Jae Myoung Noh, Won Kyung Cho, Jong-Mu Sun, Hong Kwan Kim, Jae Ill Zo, Young Mog Shim, et al.</div>
-          <div class="venue">Journal of Medical Internet Research, 2021 · 23(8):e28695</div>
+          <div class="authors"><span class="me">Han Gyul Yoon</span>, Dongryul Oh, Jae Myoung Noh, Won Kyung Cho, Jong-Mu Sun, Hong Kwan Kim, Jae Ill Zo, Young Mog Shim, Kyunga Kim</div>
+          <div class="venue">Journal of Cachexia, Sarcopenia and Muscle, 2021</div>
         </div>
       </div>
 
-      <div class="entry reveal">
+      <div class="entry reveal" data-selected="0">
+        <div class="entry-meta"><span class="badge">JMIR 2021</span></div>
+        <div>
+          <div class="entry-title">Feasibility of an Interactive Health Coaching Mobile App to Prevent Malnutrition and Muscle Loss in Esophageal Cancer Patients Receiving Neoadjuvant Concurrent Chemoradiotherapy: Prospective Pilot Study</div>
+          <div class="authors">Kyungmi Yang, Dongryul Oh, Jae Myoung Noh, <span class="me">Han Gyul Yoon</span>, Jong-Mu Sun, Hong Kwan Kim, Jae Ill Zo, Young Mog Shim, Hyunyoung Ko, Jungeun Lee, Youngin Kim</div>
+          <div class="venue">Journal of Medical Internet Research, 2021</div>
+        </div>
+      </div>
+
+      <div class="entry reveal" data-selected="0">
+        <div class="entry-meta"><span class="badge">Cancers 2021</span></div>
+        <div>
+          <div class="entry-title">Early Clinical Outcomes of Intensity Modulated Radiation Therapy/Intensity Modulated Proton Therapy Combination in Comparison with Intensity Modulated Radiation Therapy Alone in Oropharynx Cancer Patients</div>
+          <div class="authors"><span class="me">Han Gyul Yoon</span>, Yong Chan Ahn, Dongryul Oh, Jae Myoung Noh, Seung Gyu Park, Heerim Nam, Sang Gyu Ju, Dongyeol Kwon, Seyjoon Park</div>
+          <div class="venue">Cancers, 2021</div>
+        </div>
+      </div>
+
+      <div class="entry reveal" data-selected="1">
         <div class="entry-meta"><span class="badge">Cancers 2020</span></div>
         <div>
-          <div class="entry-title">Prognostic impact of sarcopenia and skeletal muscle loss during neoadjuvant chemoradiotherapy in esophageal cancer</div>
-          <div class="authors"><span class="me">Han Gyul Yoon*</span>, Dongryul Oh, Yong Chan Ahn, Jae Myoung Noh, Hongryull Pyo, Won Kyung Cho, Yoon Mi Song, Minsu Park, et al.</div>
+          <div class="entry-title">Multi-Parametric Deep Learning Model for Prediction of Overall Survival after Postoperative Concurrent Chemoradiotherapy in Glioblastoma Patients</div>
+          <div class="authors"><span class="me">Han Gyul Yoon</span>, Wonjoong Cheon, Sang Woon Jeong, Hye Seung Kim, Kyunga Kim, Heerim Nam, Youngyih Han, Do Hoon Lim</div>
           <div class="venue">Cancers, 2020</div>
         </div>
       </div>
 
-      <div class="entry reveal">
-        <div class="entry-meta"><span class="badge">ROJ 2019</span></div>
+      <div class="entry reveal" data-selected="0">
+        <div class="entry-meta"><span class="badge">Cancers 2020</span></div>
         <div>
-          <div class="entry-title">Higher thoracic radiation dose is beneficial in patients with extensive small cell lung cancer</div>
-          <div class="authors"><span class="me">Han Gyul Yoon*</span>, Jae Myoung Noh, Yong Chan Ahn, Dongryul Oh, Hongryull Pyo, Hojoong Kim</div>
-          <div class="venue">Radiation Oncology Journal, 2019 · 37(3):185</div>
+          <div class="entry-title">Prognostic Impact of Sarcopenia and Skeletal Muscle Loss During Neoadjuvant Chemoradiotherapy in Esophageal Cancer</div>
+          <div class="authors"><span class="me">Han Gyul Yoon</span>, Dongryul Oh, Yong Chan Ahn, Jae Myoung Noh, Hongryull Pyo, Won Kyung Cho, Yun Mi Song, Minsu Park, Na Young Hwang, Jong-Mu Sun, Hong Kwan Kim, Jae Ill Zo, Young Mog Shim</div>
+          <div class="venue">Cancers, 2020</div>
         </div>
       </div>
 
-      <p class="note" style="margin-top:14px">* first or co-first author. Full list on
+      <div class="entry reveal" data-selected="0">
+        <div class="entry-meta"><span class="badge">ROJ 2019</span></div>
+        <div>
+          <div class="entry-title">Higher thoracic radiation dose is beneficial in patients with extensive small cell lung cancer</div>
+          <div class="authors"><span class="me">Han Gyul Yoon</span>, Jae Myoung Noh, Yong Chan Ahn, Dongryul Oh, Hongryull Pyo, Haeyoung Kim</div>
+          <div class="venue">Radiation Oncology Journal, 2019</div>
+        </div>
+      </div>
+
+      <div class="entry reveal" data-selected="0">
+        <div class="entry-meta"><span class="badge">EJC 2017</span></div>
+        <div>
+          <div class="entry-title">Different patterns in the risk of newly developed fatty liver and lipid changes with tamoxifen versus aromatase inhibitors in postmenopausal women with early breast cancer: A propensity score–matched cohort study</div>
+          <div class="authors">Namki Hong, <span class="me">Han Gyul Yoon</span>, Da Hea Seo, Seho Park, Seung Il Kim, Joo Hyuk Sohn, Yumie Rhee</div>
+          <div class="venue">European Journal of Cancer, 2017</div>
+        </div>
+      </div>
+      </div>
+
+      <div class="pub-group">
+      <h3 class="subhead">Preprints</h3>
+      <div class="entry reveal" id="medpersam" data-selected="1">
+        <div class="entry-meta"><span class="badge">Preprint</span></div>
+        <div>
+          <div class="entry-title">Med-PerSAM: One-Shot Visual Prompt Tuning for Personalized Segment Anything Model in Medical Domain</div>
+          <div class="authors"><span class="me">Hangyul Yoon</span>, Doohyuk Jang, Jungeun Kim, Eunho Yang</div>
+          <div class="venue">arXiv preprint</div>
+          <div class="links"><a href="https://arxiv.org/abs/2411.16123" target="_blank" rel="noopener">Paper</a></div>
+        </div>
+      </div>
+
+      <div class="entry reveal" data-selected="0">
+        <div class="entry-meta"><span class="badge">Preprint</span></div>
+        <div>
+          <div class="entry-title">XFlow: A Workflow Model for Instruction-Guided Lesion Segmentation in Chest X-rays</div>
+          <div class="authors">Geon Choi, <span class="me">Hangyul Yoon</span>, Hyunki Park, Sang Hoon Seo, Edward Choi</div>
+          <div class="venue">Preprint</div>
+        </div>
+      </div>
+
+      <div class="entry reveal" data-selected="0">
+        <div class="entry-meta"><span class="badge">Preprint</span></div>
+        <div>
+          <div class="entry-title">TRIAGE: Dialectical LLM Reasoning for Explainable Risk Prediction on Irregularly Sampled Medical Time Series</div>
+          <div class="authors">Hyeongwon Jang, Gyouk Chu, Changhun Kim, <span class="me">Hangyul Yoon</span>, Jeonguk Lee, Eunho Yang, Joonhyung Park</div>
+          <div class="venue">arXiv preprint</div>
+          <div class="links"><a href="https://arxiv.org/abs/2606.09030" target="_blank" rel="noopener">Paper</a></div>
+        </div>
+      </div>
+
+      <div class="entry reveal" data-selected="1">
+        <div class="entry-meta"><span class="badge">Preprint</span></div>
+        <div>
+          <div class="entry-title">Overcoming Data Scarcity for 4D Temporal Generation in the Medical Domain</div>
+          <div class="authors"><span class="me">Hangyul Yoon</span>, JungEun Kim, Geondo Park, Mintaek Oh, Nalee Kim, Kyungmi Yang, Hyunju Shin, Hee Chul Park, Kyungsu Kim, Eunho Yang</div>
+          <div class="venue">Preprint</div>
+        </div>
+      </div>
+      </div>
+
+      <p class="note" style="margin-top:14px">* equal contribution. Full list on
         <a href="https://scholar.google.com/citations?user=5JdmBUgAAAAJ" rel="noopener">Google Scholar</a>.</p>
+    </section>
+
+    <section id="awards">
+      <h2><span class="ico" aria-hidden="true">🏅</span>Awards &amp; Qualifications</h2>
+
+      <h3 class="subhead">Awards and scholarships</h3>
+      <div class="entry reveal">
+        <div class="entry-meta">2025.9</div>
+        <div>
+          <div class="entry-title">4th place, VLM3D Challenge (CT Report Generation task) at MICCAI 2025</div>
+          <div class="detail">A direct preference optimization (DPO)-based strategy for fine-grained, more factual CT reports</div>
+        </div>
+      </div>
+      <div class="entry reveal">
+        <div class="entry-meta">2023.3 – present</div>
+        <div>
+          <div class="entry-title">Scholarship for the Medical Scientist Training Program in Korea</div>
+          <div class="detail">Government funding from the Ministry of Science and ICT (MSIT), Korea</div>
+        </div>
+      </div>
+
+      <h3 class="subhead">Licence and board certification</h3>
+      <div class="entry reveal">
+        <div class="entry-meta">2022.2</div>
+        <div>
+          <div class="entry-title">Board certification in radiation oncology</div>
+          <div class="detail">The Korean Society for Radiation Oncology (KOSRO)</div>
+        </div>
+      </div>
+      <div class="entry reveal">
+        <div class="entry-meta">2017.2</div>
+        <div>
+          <div class="entry-title">Medical licence</div>
+          <div class="detail">Ministry of Health &amp; Welfare, Republic of Korea</div>
+        </div>
+      </div>
     </section>
 
     <section id="contact">
       <h2><span class="ico" aria-hidden="true">✉️</span>Contact</h2>
-      <div class="card card-plain"><p>The best way to reach me is email: <a href="mailto:EMAIL">EMAIL</a>.<br>
+      <div class="card card-plain"><p>The best way to reach me is email: <a href="mailto:hangyulmd@kaist.ac.kr">hangyulmd@kaist.ac.kr</a>.<br>
          I am happy to talk about medical vision-language research, clinical benchmarks, and collaborations between clinicians and ML researchers.</p></div>
     </section>
 
@@ -514,6 +700,23 @@
     }
     window.addEventListener('scroll', update, { passive: true });
     update();
+  })();
+  // Selected / All switch for the publication list
+  (function () {
+    var sec = document.getElementById('publications');
+    var btns = sec.querySelectorAll('.pub-toggle button');
+    function setView(v) {
+      sec.setAttribute('data-view', v);
+      btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === v)); });
+      sec.querySelectorAll('.entry').forEach(function (e) { e.classList.add('in'); });
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function () { setView(b.getAttribute('data-view')); }); });
+    // a link to a paper hidden in the "Selected" view switches to "All" first
+    function reveal() {
+      var t = location.hash && document.getElementById(location.hash.slice(1));
+      if (t && sec.contains(t) && t.getAttribute('data-selected') === '0') { setView('all'); t.scrollIntoView(); }
+    }
+    window.addEventListener('hashchange', reveal); reveal();
   })();
   // fade sections' items in as they scroll into view
   (function () {
