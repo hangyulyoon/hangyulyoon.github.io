@@ -7,26 +7,26 @@
 <meta name="description" content="Hangyul Yoon, MD. A board-certified radiation oncologist and MD-PhD student at KAIST AI working on multimodal models for medicine.">
 <style>
   :root {
-    --bg: #f4f4f3;
-    --surface: #fbfbfa;
-    --text: #2c2c2c;
-    --text-soft: #5f5f5f;
-    --text-faint: #8a8a8a;
-    --line: #e0e0dd;
-    --accent: #2d6d66;
-    --accent-soft: #e2eeec;
-    --accent-line: #c3dbd7;
-    --badge-bg: #e9e9e6;
-    --bar: rgba(249, 249, 248, 0.85);
+    --bg: #ffffff;
+    --surface: #f7f9fc;
+    --text: #1f2733;
+    --text-soft: #56606e;
+    --text-faint: #8791a0;
+    --line: #e4e8ee;
+    --accent: #24508f;
+    --accent-soft: #eaf0f9;
+    --accent-line: #c9d6ea;
+    --badge-bg: #eef1f5;
+    --bar: rgba(255, 255, 255, 0.88);
     --content-width: 1240px;
     --sidebar-width: 260px;
     --topbar-height: 54px;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #151716; --surface: #1c1f1e; --text: #e6e6e3; --text-soft: #b3b5b1;
-      --text-faint: #858883; --line: #2c302e; --accent: #6fc0b6; --accent-soft: #1d3532;
-      --accent-line: #2f5650; --badge-bg: #242827; --bar: rgba(21, 23, 22, 0.85);
+      --bg: #0f141b; --surface: #161d27; --text: #e6eaf0; --text-soft: #b0b9c6;
+      --text-faint: #7d8796; --line: #27303c; --accent: #8fb4ee; --accent-soft: #1a2a42;
+      --accent-line: #2f4567; --badge-bg: #1c2430; --bar: rgba(15, 20, 27, 0.88);
     }
   }
   * { box-sizing: border-box; }
@@ -192,6 +192,37 @@
   .note { font-size: 13px; color: var(--text-faint); font-style: italic; }
   .todo { color: var(--text-faint); font-style: italic; }
   footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 12px; color: var(--text-faint); }
+
+  /* ---------- look ---------- */
+  .name { color: var(--accent); }
+  .avatar { border-radius: 14px; border: none; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 8px 24px rgba(16, 24, 40, 0.08); }
+  .social { gap: 10px; }
+  .social a { border-radius: 10px; border: none; background: var(--accent-soft); }
+  .social a:hover { background: var(--accent); color: var(--bg); transform: none; }
+  .cv-btn { background: none; color: var(--accent); border: 1px solid var(--accent-line); border-radius: 999px; }
+  .cv-btn:hover { background: var(--accent-soft); opacity: 1; }
+  .nav a::after { display: none; }
+  .nav a.active { background: var(--accent-soft); border-radius: 999px; padding: 3px 10px; margin: 0 -10px; }
+  section { margin-bottom: 0; padding: 34px 0; border-top: 1px solid var(--line); }
+  main > section:first-child { border-top: none; padding-top: 0; }
+  h2 { border-bottom: none; padding-bottom: 0; margin-bottom: 18px; color: var(--text); }
+  h2::after { display: none; }
+  h3.subhead { color: var(--accent); }
+  .entry { border-bottom: none; padding: 12px 0; }
+  .entry::before { display: none; }
+  .entry-meta { color: var(--text-faint); }
+  .badge { background: none; border: 1px solid var(--accent-line); border-radius: 999px; padding: 1px 9px; }
+  .interests .badge { background: var(--accent-soft); border-color: transparent; }
+  .links { gap: 14px; }
+  .links a { border: none; background: none; padding: 0; color: var(--accent); font-size: 13px; }
+  .links a::after { content: " \2197"; }
+  .links a:hover { background: none; border-bottom: 1px solid currentColor; }
+  .card { border-radius: 12px; background: var(--bg); box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04); }
+  .card-date { color: var(--text-faint); font-weight: 500; }
+  .logo { border-radius: 10px; }
+  .pub-note { border-left: none; border-radius: 10px; }
+  .news-item time { color: var(--accent); }
+  footer { margin-top: 0; }
 
   /* ---------- responsive ---------- */
   @media (max-width: 880px) {
