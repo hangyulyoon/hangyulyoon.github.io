@@ -222,6 +222,8 @@
   .card { border-radius: 12px; background: var(--bg); box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04); }
   .card-date { color: var(--text-faint); font-weight: 500; }
   .logo { border-radius: 10px; }
+  .logo-fill { padding: 0; overflow: hidden; border: none; }
+  .logo-fill img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; }
   .pub-note { border-left: none; border-radius: 10px; }
   .news-item time { color: var(--accent); }
   footer { margin-top: 0; }
@@ -374,7 +376,7 @@
           </div>
         </div>
         <div class="card reveal">
-          <div class="logo"><img src="logos/deepmind-symbol.svg" alt="" loading="lazy"></div>
+          <div class="logo logo-fill"><img src="logos/deepmind-tile.jpg" alt="" loading="lazy"></div>
           <div class="card-body">
             <div class="card-head"><div class="card-title">Google DeepMind</div><div class="card-date"></div></div>
             <div class="card-role"><a href="https://ybkim95.github.io/health-cua/" target="_blank" rel="noopener">Health-CUA</a>: evaluating clinical computer-using agents in electronic health records</div>
