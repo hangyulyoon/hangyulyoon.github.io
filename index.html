@@ -118,7 +118,7 @@
 
   /* ---------- entries ---------- */
   .entry {
-    display: grid; grid-template-columns: 104px 1fr; gap: 20px; padding: 15px 0;
+    display: grid; grid-template-columns: 128px 1fr; gap: 18px; padding: 15px 0;
     border-bottom: 1px solid var(--line); position: relative; scroll-margin-top: calc(var(--topbar-height) + 24px);
   }
   .entry:last-child { border-bottom: none; }
@@ -211,7 +211,9 @@
   .entry { border-bottom: none; padding: 12px 0; }
   .entry::before { display: none; }
   .entry-meta { color: var(--text-faint); }
-  .badge { background: none; border: 1px solid var(--accent-line); border-radius: 999px; padding: 1px 9px; }
+  .badge { background: none; border: 1px solid var(--accent-line); border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
+  .entry-meta { white-space: nowrap; }
+  .interests .badge { white-space: normal; }
   .interests .badge { background: var(--accent-soft); border-color: transparent; }
   .links { gap: 14px; }
   .links a { border: none; background: none; padding: 0; color: var(--accent); font-size: 13px; }
