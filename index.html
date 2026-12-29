@@ -160,7 +160,19 @@
   }
   .links a:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
   .cards { display: grid; gap: 14px; }
-  .card { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); padding: 16px 20px; }
+  .card {
+    border: 1px solid var(--line); border-radius: 16px; background: var(--surface); padding: 16px 20px;
+    display: flex; align-items: flex-start; gap: 16px;
+  }
+  .card-plain { display: block; }
+  .card-body { flex: 1; min-width: 0; }
+  .logo {
+    flex: none; width: 54px; height: 54px; border-radius: 12px; border: 1px solid var(--line);
+    background: #fff; display: grid; place-items: center; padding: 6px;
+  }
+  .logo img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+  .logo-emoji { font-size: 1.6rem; line-height: 1; }
+  h2 .ico { margin-right: 8px; font-size: 1.05em; }
   .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
   .card-title { font-weight: 600; font-size: 1.02rem; }
   .card-date { font-size: 0.85rem; color: var(--text-faint); white-space: nowrap; }
@@ -216,8 +228,8 @@
     <img class="avatar" src="photo.jpg" alt="Portrait of Hangyul Yoon" onerror="this.style.display='none'">
     <h1 class="name">Hangyul Yoon</h1>
     <p class="name-sub">윤한결 · MD</p>
-    <p class="status">Physician &amp; AI researcher<br>MD-PhD student at <strong>KAIST AI</strong></p>
-    <p class="location">South Korea</p>
+    <p class="status">🩺 Physician &amp; AI researcher<br>🎓 MD-PhD student at <strong>KAIST AI</strong></p>
+    <p class="location">📍 South Korea</p>
 
     <div class="social">
       <a href="https://scholar.google.com/citations?user=5JdmBUgAAAAJ" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6.5 9.7v4.2L12 20l6.5-3.1v-4.2L12 16.2l-6.5-3.5z"/></svg></a>
@@ -231,7 +243,7 @@
   <main>
 
     <section id="about">
-      <h2>About Me</h2>
+      <h2><span class="ico" aria-hidden="true">👋</span>About Me</h2>
       <p>
         I am a physician working on machine learning for medicine — teaching
         vision-language models to read chest X-rays the way a clinician does,
@@ -258,50 +270,76 @@
     </section>
 
     <section id="education">
-      <h2>Education</h2>
+      <h2><span class="ico" aria-hidden="true">🎓</span>Education</h2>
       <div class="cards">
         <div class="card reveal">
-          <div class="card-head"><div class="card-title">KAIST</div><div class="card-date">2022 – present</div></div>
-          <div class="card-role">MD-PhD Candidate, Artificial Intelligence</div>
-          <div class="detail">Kim Jaechul Graduate School of AI</div>
+          <div class="logo"><img src="logos/kaist.svg" alt="" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-head"><div class="card-title">KAIST</div><div class="card-date">2022 – present</div></div>
+            <div class="card-role">MD-PhD Candidate, Artificial Intelligence</div>
+            <div class="detail">Kim Jaechul Graduate School of AI</div>
+          </div>
         </div>
         <div class="card reveal">
-          <div class="card-head"><div class="card-title"><span class="todo">Medical school — fill in</span></div><div class="card-date">year</div></div>
-          <div class="card-role">MD</div>
+          <div class="logo"><img src="logos/skku.svg" alt="" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-head"><div class="card-title">Sungkyunkwan University</div><div class="card-date todo">years</div></div>
+            <div class="card-role">Master of Medicine</div>
+          </div>
+        </div>
+        <div class="card reveal">
+          <div class="logo"><img src="logos/yonsei.svg" alt="" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-head"><div class="card-title">Yonsei University</div><div class="card-date todo">years</div></div>
+            <div class="card-role">Doctor of Medicine (MD)</div>
+            <div class="detail">College of Medicine</div>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="experience">
-      <h2>Experience</h2>
+      <h2><span class="ico" aria-hidden="true">💼</span>Experience</h2>
       <div class="cards">
         <div class="card reveal">
-          <div class="card-head"><div class="card-title">KAIST</div><div class="card-date">2022 – present</div></div>
-          <div class="card-role">Graduate researcher, medical AI</div>
-          <div class="detail">Vision-language pretraining, medical segmentation, clinical LLM evaluation</div>
+          <div class="logo"><img src="logos/kaist.svg" alt="" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-head"><div class="card-title">KAIST</div><div class="card-date">2022 – present</div></div>
+            <div class="card-role">Graduate researcher, medical AI</div>
+            <div class="detail">Vision-language pretraining, medical segmentation, clinical LLM evaluation</div>
+          </div>
         </div>
         <div class="card reveal">
-          <div class="card-head"><div class="card-title">Radiation oncology</div><div class="card-date todo">years</div></div>
-          <div class="card-role todo">Hospital / department — fill in (residency, research fellowship, etc.)</div>
+          <div class="logo logo-emoji" aria-hidden="true">🏥</div>
+          <div class="card-body">
+            <div class="card-head"><div class="card-title">Radiation oncology</div><div class="card-date todo">years</div></div>
+            <div class="card-role todo">Hospital / department — fill in (residency, research fellowship, etc.)</div>
+          </div>
         </div>
       </div>
 
       <h3 class="subhead">Collaborations</h3>
       <div class="cards">
         <div class="card reveal">
-          <div class="card-head"><div class="card-title">Microsoft Research, Health Futures</div><div class="card-date"></div></div>
-          <div class="card-role">LUNGUAGE benchmark for structured radiology report evaluation</div>
+          <div class="logo"><img src="logos/microsoft.svg" alt="" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-head"><div class="card-title">Microsoft Research, Health Futures</div><div class="card-date"></div></div>
+            <div class="card-role">LUNGUAGE benchmark for structured radiology report evaluation</div>
+          </div>
         </div>
         <div class="card reveal">
-          <div class="card-head"><div class="card-title">Edward Choi lab, KAIST</div><div class="card-date"></div></div>
-          <div class="card-role">EHRNoteQA, CXReasonBench, instruction-guided lesion segmentation</div>
+          <div class="logo"><img src="logos/kaist.svg" alt="" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-head"><div class="card-title">Edward Choi lab, KAIST</div><div class="card-date"></div></div>
+            <div class="card-role">EHRNoteQA, CXReasonBench, instruction-guided lesion segmentation</div>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="news">
-      <h2>News</h2>
-      <p class="news-item reveal"><time>[2026.09]</time>Three co-authored papers accepted to the <strong>NeurIPS 2026</strong> Datasets &amp; Benchmarks track.</p>
+      <h2><span class="ico" aria-hidden="true">📰</span>News</h2>
+      <p class="news-item reveal"><time>[2026.09]</time>Three co-authored papers accepted to the <strong>NeurIPS 2026</strong> Datasets &amp; Benchmarks track! 🎉</p>
       <p class="news-item reveal"><time>[2026.09]</time>New preprint: <a href="#sentzero">SentZero</a>, sentence-centric vision-language pretraining for zero-shot chest X-ray analysis.</p>
       <p class="news-item reveal"><time>[2026.06]</time>Presented <a href="#lunguage">LUNGUAGE</a>, a benchmark for structured and sequential chest X-ray interpretation, at <strong>CHIL 2026</strong>.</p>
       <p class="news-item reveal"><time>[2025.11]</time>Released <a href="#ils">MIMIC-ILS</a>: 1.1M instruction–answer pairs for lesion segmentation in chest X-rays, generated without manual annotation.</p>
@@ -309,7 +347,7 @@
     </section>
 
     <section id="publications">
-      <h2>Publications</h2>
+      <h2><span class="ico" aria-hidden="true">📄</span>Publications</h2>
 
       <div class="entry reveal" id="sentzero">
         <div class="entry-meta"><span class="badge">Preprint</span></div>
@@ -452,8 +490,8 @@
     </section>
 
     <section id="contact">
-      <h2>Contact</h2>
-      <div class="card"><p>The best way to reach me is email: <a href="mailto:EMAIL">EMAIL</a>.<br>
+      <h2><span class="ico" aria-hidden="true">✉️</span>Contact</h2>
+      <div class="card card-plain"><p>The best way to reach me is email: <a href="mailto:EMAIL">EMAIL</a>.<br>
          I am happy to talk about medical vision-language research, clinical benchmarks, and collaborations between clinicians and ML researchers.</p></div>
     </section>
 
